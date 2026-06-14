@@ -1,0 +1,10 @@
+This is a sample file for testing the distributed storage system.
+
+We are uploading this file using a gRPC streaming client.
+The file will be split into chunks, stored on disk, and metadata will be saved in PostgreSQL.
+
+This system simulates how real object storage systems like S3 or Cohesity ingest data.
+
+Each chunk is hashed and stored, enabling future deduplication and efficient retrieval.
+
+End of file.

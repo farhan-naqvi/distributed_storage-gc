@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "metadata-service/proto;proto";
+
+service MetadataService {
+ rpc CreateObject(CreateObjectRequest) returns (CreateObjectResponse);
+ rpc GetObject(GetObjectRequest) returns (GetObjectResponse);
+ rpc DeleteObject(DeleteObjectRequest) returns (DeleteObjectResponse);
+ rpc UploadObject(stream UploadObjectRequest) returns (UploadObjectResponse);
+ rpc DownloadObject(GetObjectRequest) returns (stream DownloadObjectResponse);
+}
+
+message CreateObjectRequest {
+ string name = 1;
+}
+
+message CreateObjectResponse {
+ string object_id = 1;
+}
+
+message GetObjectRequest {
+ string object_id = 1;
+}
+
+message GetObjectResponse {
+ string object_id = 1;
+ string name = 2;
+ int64 size_bytes = 3;
+ bool deleted = 4;
+}
+
+message DeleteObjectRequest {
+ string object_id = 1;
+}
+
+message DeleteObjectResponse {
+ bool success = 1;
+}
+
+message UploadObjectRequest {
+  bytes chunk = 1;
+  string name = 2; // only required in first message
+}
+
+message UploadObjectResponse {
+  string object_id = 1;
+}
+
+message DownloadObjectResponse {
+  bytes chunk = 1;
+}
